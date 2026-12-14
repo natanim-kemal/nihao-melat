@@ -191,10 +191,10 @@ button { font: inherit; color: inherit; }
   padding: 7px 7px 7px 10px;
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.82);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(19, 19, 22, 0.11);
   -webkit-backdrop-filter: blur(18px) saturate(1.5);
   backdrop-filter: blur(18px) saturate(1.5);
-  box-shadow: 0 1px 2px rgba(19, 19, 22, 0.04), 0 18px 40px -30px rgba(19, 19, 22, 0.5);
+  box-shadow: 0 1px 2px rgba(19, 19, 22, 0.05), 0 16px 36px -26px rgba(19, 19, 22, 0.55);
   transition: box-shadow 0.3s var(--ease), background-color 0.3s var(--ease);
 }
 .nav.is-scrolled .nav-pill {
@@ -377,6 +377,7 @@ button { font: inherit; color: inherit; }
   line-height: 0.96;
   letter-spacing: -0.05em;
   font-weight: 500;
+  text-wrap: pretty;
 }
 
 .hero-sub {
@@ -1085,7 +1086,7 @@ button { font: inherit; color: inherit; }
 .lanemap text.sub { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--muted); }
 .lanemap .st circle { fill: #fff; stroke: var(--ink); stroke-width: 1.4; }
 .lanemap .st-origin circle { fill: var(--accent); stroke: var(--accent); animation: stamp 3.4s var(--ease) infinite; transform-box: fill-box; transform-origin: center; }
-.lane path { fill: none; stroke: var(--ink); }
+.lane path { fill: none; stroke: var(--ink); vector-effect: non-scaling-stroke; }
 .lane-sea path { stroke-width: 1.2; stroke-dasharray: 7 7; animation: dash 28s linear infinite; }
 .lane-rail path { stroke: #16916b; stroke-width: 1.2; stroke-dasharray: 2 7; stroke-linecap: round; animation: dash 34s linear infinite reverse; }
 .lane-air path { stroke: var(--accent); stroke-width: 1.1; stroke-dasharray: 1 6; stroke-linecap: round; animation: dash 40s linear infinite; }
@@ -1325,8 +1326,8 @@ button { font: inherit; color: inherit; }
   background-clip: text;
   user-select: none;
   margin: clamp(48px, 8vh, 80px) 0 -0.1em;
-  -webkit-mask-image: linear-gradient(#000 30%, transparent 98%);
-  mask-image: linear-gradient(#000 30%, transparent 98%);
+  -webkit-mask-image: linear-gradient(#000 40%, rgba(0, 0, 0, 0.25) 88%, transparent 100%);
+  mask-image: linear-gradient(#000 40%, rgba(0, 0, 0, 0.25) 88%, transparent 100%);
 }
 .foot-bar {
   display: flex;
@@ -1421,6 +1422,7 @@ button { font: inherit; color: inherit; }
   .tile-tall, .tile-white:nth-child(2), .tile-mid, .tile-low { grid-column: auto; grid-row: auto; min-height: 180px; }
   .orbit-item { width: 34px; border-radius: 6px; }
   .orbit-item svg { width: 16px; height: 16px; }
+  .foot-mark { font-size: clamp(64px, 19vw, 240px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

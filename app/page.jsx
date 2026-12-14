@@ -179,7 +179,7 @@ export default function Home() {
           <div className="hero-sheen" aria-hidden="true" />
           <div className="wrap hero-grid">
             <div className="hero-copy" data-enter>
-              <h1>From factory floor <span className="tail">to your door.</span></h1>
+              <h1>From factory floor <span className="tail">to your&nbsp;door.</span></h1>
               <p className="hero-sub">One desk for your{" "}
                 <span className="nw"><span className="chip"><span className="chip-ic chip-sea" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 15h18l-2.5 4H5.5L3 15Z" /><path d="M6 15V9l4-3h6l2 9" /><path d="M10 9h4" /></svg></span>sea</span></span>,{" "}
                 <span className="nw"><span className="chip"><span className="chip-ic chip-rail" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="13" rx="3" /><path d="M5 11h14M9 20l-2 2M15 20l2 2" /><circle cx="9" cy="14" r=".6" /><circle cx="15" cy="14" r=".6" /></svg></span>rail</span></span>,{" "}

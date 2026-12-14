@@ -1,0 +1,7 @@
+.vercel
+.next
+node_modules
+shots
+.taste-skill
+dev-server.log
+npm-debug.log*

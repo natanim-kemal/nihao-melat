@@ -45,8 +45,9 @@ function Localized({ children }) {
 
 function LangSwitch() {
   const { lang, setLang } = useContext(LangContext);
+  const [open, setOpen] = useState(false);
   return (
-    <div className="lang" role="group" aria-label="Language">
+    <div className={"lang" + (open ? " is-open" : "")} role="group" aria-label="Language">
       {LANGS.map((l) => (
         <button
           key={l.id}
@@ -54,7 +55,17 @@ function LangSwitch() {
           lang={l.id}
           className={"lang-btn" + (lang === l.id ? " is-on" : "")}
           aria-pressed={lang === l.id}
-          onClick={() => setLang(l.id)}
+          aria-expanded={lang === l.id ? open : undefined}
+          onClick={() => {
+            if (open) {
+              setLang(l.id);
+              setOpen(false);
+            } else if (lang === l.id) {
+              setOpen(true);
+            } else {
+              setLang(l.id);
+            }
+          }}
         >
           {l.short}
         </button>
@@ -662,13 +673,16 @@ export default function Home() {
               </div>
               <div className="field">
                 <label htmlFor="f-kind">What are you moving?</label>
-                <select id="f-kind" name="kind" required defaultValue="">
-                  <option value="">Choose one</option>
-                  <option>Import into the EU</option>
-                  <option>Export from the EU</option>
-                  <option>Asia sourcing</option>
-                  <option>Something else</option>
-                </select>
+                <div className="select-wrap">
+                  <select id="f-kind" name="kind" required defaultValue="">
+                    <option value="">Choose one</option>
+                    <option>Import into the EU</option>
+                    <option>Export from the EU</option>
+                    <option>Asia sourcing</option>
+                    <option>Something else</option>
+                  </select>
+                  <svg className="select-chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5" /></svg>
+                </div>
                 <p className="err" data-err="kind" hidden>Please choose an option.</p>
               </div>
               <div className="field field-wide">

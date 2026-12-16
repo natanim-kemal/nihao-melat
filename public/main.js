@@ -1,35 +1,104 @@
 (() => {
-  const nav = document.querySelector("[data-nav]");
-  if (nav) {
-    const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 8);
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const reveals = [...document.querySelectorAll("[data-reveal]")];
+  if (reveals.length) {
+    if (reduced || !("IntersectionObserver" in window)) {
+      reveals.forEach((el) => el.classList.add("is-in"));
+    } else {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-in");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      reveals.forEach((el) => io.observe(el));
+    }
+  }
+
+  const strip = document.querySelector("[data-strip]");
+  if (strip) {
+    const prev = document.querySelector("[data-strip-prev]");
+    const next = document.querySelector("[data-strip-next]");
+    const step = () => {
+      const card = strip.querySelector(".photo-card");
+      return card ? card.getBoundingClientRect().width + 16 : 320;
+    };
+    const sync = () => {
+      const max = strip.scrollWidth - strip.clientWidth;
+      if (prev) prev.disabled = strip.scrollLeft <= 4;
+      if (next) next.disabled = strip.scrollLeft >= max - 4;
+    };
+    if (prev) prev.addEventListener("click", () => strip.scrollBy({ left: -step(), behavior: reduced ? "auto" : "smooth" }));
+    if (next) next.addEventListener("click", () => strip.scrollBy({ left: step(), behavior: reduced ? "auto" : "smooth" }));
+    strip.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    sync();
+
+    let down = false;
+    let startX = 0;
+    let startLeft = 0;
+    let moved = 0;
+    strip.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true;
+      moved = 0;
+      startX = e.clientX;
+      startLeft = strip.scrollLeft;
+      strip.classList.add("is-drag");
+      strip.setPointerCapture(e.pointerId);
+    });
+    strip.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > moved) moved = Math.abs(dx);
+      strip.scrollLeft = startLeft - dx;
+    });
+    const endDrag = () => {
+      if (!down) return;
+      down = false;
+      strip.classList.remove("is-drag");
+    };
+    strip.addEventListener("pointerup", endDrag);
+    strip.addEventListener("pointercancel", endDrag);
+    strip.addEventListener("click", (e) => { if (moved > 6) e.preventDefault(); }, true);
   }
 
   const orbit = document.querySelector("[data-orbit]");
-  if (orbit && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const items = [...orbit.querySelectorAll("[data-orbit-item]")];
-    const label = orbit.querySelector("[data-orbit-label]");
-    const sub = orbit.querySelector("[data-orbit-sub]");
-    let at = 0;
-    let timer = 0;
-
-    const show = (n) => {
-      at = n;
-      items.forEach((el, k) => el.classList.toggle("is-on", k === n));
-      if (label) label.textContent = items[n].dataset.name;
-      if (sub) sub.textContent = items[n].dataset.sub;
-    };
-    const stop = () => clearInterval(timer);
-    const start = () => {
-      stop();
-      timer = setInterval(() => show((at + 1) % items.length), 2600);
-    };
-
-    items.forEach((el, k) => el.addEventListener("mouseenter", () => { stop(); show(k); }));
-    orbit.addEventListener("mouseenter", stop);
-    orbit.addEventListener("mouseleave", start);
-    start();
+  if (orbit && !reduced) {
+    const items = [...orbit.querySelectorAll("[data-orbit-item], .radial-node")];
+    if (items.length) {
+      const label = orbit.querySelector("[data-orbit-label]") || orbit.querySelector(".radial-hub strong");
+      const sub = orbit.querySelector("[data-orbit-sub]") || orbit.querySelector(".radial-hub span:last-child");
+      const nameOf = (el) => (el.querySelector(".r-name") || el).textContent.trim();
+      const subOf = (el) => {
+        const s = el.querySelector(".r-sub");
+        return s ? s.textContent.trim() : "";
+      };
+      let at = 0;
+      let timer = 0;
+      const show = (n) => {
+        at = n;
+        items.forEach((el, k) => el.classList.toggle("is-on", k === n));
+        if (label) label.textContent = nameOf(items[n]);
+        if (sub) sub.textContent = subOf(items[n]);
+      };
+      const stop = () => clearInterval(timer);
+      const start = () => {
+        stop();
+        timer = setInterval(() => show((at + 1) % items.length), 2600);
+      };
+      items.forEach((el, k) => el.addEventListener("mouseenter", () => { stop(); show(k); }));
+      orbit.addEventListener("mouseenter", stop);
+      orbit.addEventListener("mouseleave", start);
+      start();
+    }
   }
 
   const form = document.querySelector("[data-form]");
@@ -94,20 +163,20 @@
     const money = (n) => "€ " + nf.format(Math.max(0, Math.round(n)));
     const val = (n) => Math.max(0, parseFloat(calc.elements[n].value) || 0);
     const seg = {
-      goods: calc.querySelector(".seg-goods"),
-      freight: calc.querySelector(".seg-freight"),
-      duty: calc.querySelector(".seg-duty"),
-      vat: calc.querySelector(".seg-vat"),
+      goods: calc.querySelector(".calc-bar .seg-goods"),
+      freight: calc.querySelector(".calc-bar .seg-freight"),
+      duty: calc.querySelector(".calc-bar .seg-duty"),
+      vat: calc.querySelector(".calc-bar .seg-vat"),
     };
     const out = (n) => calc.querySelector(`[data-out="${n}"]`);
     const update = () => {
       const goods = val("goods");
       const freight = val("freight");
-      const duty = goods * val("duty") / 100;
-      const vat = (goods + freight + duty) * val("vat") / 100;
+      const duty = (goods * val("duty")) / 100;
+      const vat = ((goods + freight + duty) * val("vat")) / 100;
       const total = goods + freight + duty + vat;
       Object.entries({ goods, freight, duty, vat }).forEach(([k, v]) => {
-        if (seg[k]) seg[k].style.width = total ? (v / total * 100).toFixed(2) + "%" : "0%";
+        if (seg[k]) seg[k].style.width = total ? ((v / total) * 100).toFixed(2) + "%" : "0%";
       });
       out("duty").textContent = money(duty);
       out("vat").textContent = money(vat);

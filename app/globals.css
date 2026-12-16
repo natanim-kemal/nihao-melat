@@ -451,7 +451,17 @@ p {
   padding: 7px 9px;
   border-radius: 999px;
   cursor: pointer;
-  transition: color 0.2s ease;
+  max-width: 64px;
+  overflow: hidden;
+  transition: color 0.2s ease, max-width 0.28s ease, padding 0.28s ease, opacity 0.28s ease, visibility 0.28s;
+}
+
+/* one click opens the picker, the next picks a language */
+.lang:not(.is-open) .lang-btn:not(.is-on) {
+  max-width: 0;
+  padding-inline: 0;
+  opacity: 0;
+  visibility: hidden;
 }
 
 .lang-btn:hover {
@@ -1811,13 +1821,12 @@ p {
 .stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 22px 26px;
-  margin: 30px 0 14px;
+  gap: 26px 28px;
+  margin: 34px 0 16px;
 }
 
 .stats > div {
-  padding-top: 14px;
-  border-top: 1px solid rgba(37, 27, 19, 0.14);
+  padding: 0;
 }
 
 .stats dt {
@@ -1829,21 +1838,24 @@ p {
 }
 
 .stats dd {
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .stats strong {
-  font-size: clamp(2rem, 3vw, 2.6rem);
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 3.4vw, 3.1rem);
   font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+  color: var(--terra);
 }
 
 .stats dd span {
-  font-size: 13px;
+  max-width: 26ch;
+  font-size: 12.5px;
   line-height: 1.48;
   color: var(--ink-soft);
 }
@@ -2034,12 +2046,10 @@ p {
   gap: 0 28px;
   max-width: 590px;
   margin: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .spec > div {
   padding: 12px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .spec dt {
@@ -2210,7 +2220,6 @@ p {
   list-style: none;
   margin: 32px 0 0;
   padding: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .contact-list li {
@@ -2218,8 +2227,7 @@ p {
   grid-template-columns: 82px 1fr;
   gap: 12px;
   align-items: baseline;
-  padding: 13px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 11px 0;
   font-size: 15px;
   color: var(--cream);
 }
@@ -2309,6 +2317,30 @@ p {
 .field select option {
   color: var(--ink);
   background: #fff;
+}
+
+.select-wrap {
+  position: relative;
+}
+
+.select-wrap select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+}
+
+.select-chev {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 12px;
+  height: 8px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  fill: none;
+  stroke: rgba(247, 241, 231, 0.7);
+  stroke-width: 1.6;
+  stroke-linecap: round;
 }
 
 .field.is-bad input,
@@ -2732,5 +2764,30 @@ p {
 
   .hero-video {
     display: none;
+  }
+}
+
+/* On very narrow or zoomed-in screens keep the hero buttons on one row and shrink them */
+@media (max-width: 380px) {
+  .hero-content .actions {
+    flex-wrap: nowrap;
+    gap: 4px;
+  }
+
+  .hero-content .actions .btn {
+    min-height: 34px;
+    padding: 7px 9px;
+    gap: 4px;
+    font-size: clamp(10.5px, 3.4vw, 12px);
+  }
+
+  .hero-content .actions .btn-ico {
+    width: 16px;
+    height: 16px;
+  }
+
+  .hero-content .actions .btn-ico .ico {
+    width: 10px;
+    height: 10px;
   }
 }

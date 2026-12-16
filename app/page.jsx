@@ -227,9 +227,7 @@ export default function Home() {
 
         <section className="hero" id="top" data-hero>
           <div className="hero-media" aria-hidden="true">
-            <video className="hero-video" autoPlay muted loop playsInline preload="metadata" poster="/images/hero-poster.webp" tabIndex={-1}>
-              <source src="/video/port.mp4" type="video/mp4" />
-            </video>
+            <video className="hero-video" data-hero-video muted loop playsInline preload="none" poster="/images/hero-poster.webp" tabIndex={-1} />
           </div>
           <div className="hero-shade" aria-hidden="true" />
 

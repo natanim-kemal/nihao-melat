@@ -2,6 +2,21 @@
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  const nav = document.querySelector("[data-nav]");
+  const hero = document.querySelector("[data-hero]");
+  if (nav && hero) {
+    const sync = () => nav.classList.toggle("is-solid", window.scrollY > hero.offsetHeight - 90);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+  }
+
+  const heroVideo = document.querySelector("[data-hero-video]");
+  if (heroVideo && !reduced && !navigator.connection?.saveData) {
+    heroVideo.src = matchMedia("(min-width: 900px)").matches ? "/video/port-wide.mp4" : "/video/port.mp4";
+    heroVideo.play().catch(() => {});
+  }
+
   const reveals = [...document.querySelectorAll("[data-reveal]")];
   if (reveals.length) {
     if (reduced || !("IntersectionObserver" in window)) {
@@ -18,7 +33,10 @@
         },
         { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
       );
-      reveals.forEach((el) => io.observe(el));
+      reveals.forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add("pre-reveal");
+        io.observe(el);
+      });
     }
   }
 

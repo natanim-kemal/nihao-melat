@@ -50,6 +50,7 @@
 html {
   scroll-behavior: smooth;
   overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -87,6 +88,11 @@ button {
   outline: 2px solid var(--terra);
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* keep the click highlight off; keyboard focus still shows above */
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 [id] {

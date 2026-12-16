@@ -353,6 +353,44 @@ p {
   white-space: nowrap;
 }
 
+.nav .brand {
+  gap: 0;
+}
+
+.nav .brand-name {
+  display: inline-block;
+  max-width: 12em;
+  margin-left: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  animation:
+    brand-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both,
+    brand-out 0.45s ease 3s forwards;
+}
+
+@keyframes brand-in {
+  from {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    max-width: 12em;
+    margin-left: 8px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes brand-out {
+  to {
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+  }
+}
+
 .brand-mark {
   width: 28px;
   height: 28px;
@@ -467,27 +505,14 @@ p {
   color: var(--ink);
 }
 
-.menu-bars {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 4px;
-  width: 14px;
-}
-
-.menu-bars i {
+.menu-ico {
   display: block;
-  height: 1.5px;
-  background: currentColor;
-  border-radius: 2px;
-  transition: transform 0.25s ease;
+  width: 22px;
+  height: 22px;
 }
 
-.menu-btn[aria-expanded="true"] .menu-bars i:first-child {
-  transform: translateY(2.75px) rotate(45deg);
-}
-
-.menu-btn[aria-expanded="true"] .menu-bars i:last-child {
-  transform: translateY(-2.75px) rotate(-45deg);
+.menu-btn[aria-expanded="true"] .menu-ico {
+  opacity: 0.72;
 }
 
 .menu {
@@ -1752,6 +1777,16 @@ p {
   background: var(--paper);
 }
 
+/* The hero is pinned for the whole of main: everything after the panels must sit above it */
+.about-wrap,
+.faq-sec,
+.contact-sec,
+.site-foot {
+  position: relative;
+  z-index: 6;
+  background: var(--paper);
+}
+
 .radial-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
@@ -2115,6 +2150,7 @@ p {
 }
 
 .faq-panel-in {
+  min-height: 0;
   overflow: hidden;
 }
 

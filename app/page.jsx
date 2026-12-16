@@ -190,13 +190,16 @@ export default function Home() {
           <button
             className="menu-btn"
             type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="menu"
             data-menu-btn
             onClick={() => setMenuOpen((v) => !v)}
           >
-            <span className="menu-word">{menuOpen ? "Close" : "Menu"}</span>
-            <span className="menu-bars" aria-hidden="true"><i></i><i></i></span>
+            <svg className="menu-ico" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M3 7C3 5.89543 3.89543 5 5 5H19C20.1046 5 21 5.89543 21 7V17C21 18.1046 20.1046 19 19 19H5C3.89543 19 3 18.1046 3 17V7Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+              <path d="M7 9V15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
           </button>
         </div>
 
@@ -710,8 +713,6 @@ export default function Home() {
           </div>
           <div className="foot-bar">
             <p>© 2026 Nihao Melat. A concept site, built as a trial.</p>
-            <p>Geist, Inter, Geist Mono. Marks and diagrams original.</p>
-            <p>Photography via Unsplash and Pexels.</p>
           </div>
         </div>
       </footer>

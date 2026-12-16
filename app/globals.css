@@ -2241,6 +2241,7 @@ p {
 }
 
 .contact-list a {
+  justify-self: start;
   text-decoration: none;
   border-bottom: 1px solid rgba(247, 241, 231, 0.35);
   overflow-wrap: anywhere;

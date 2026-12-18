@@ -249,13 +249,6 @@ export default function Home() {
             <p className="eyebrow" data-enter style={{ "--d": "0.05s" }}>Import and export consultancy</p>
             <h1 data-enter style={{ "--d": "0.14s" }}>From factory floor <span className="tail">to your door.</span></h1>
             <p className="hero-sub" data-enter style={{ "--d": "0.24s" }}>One file, one team, one landed cost.</p>
-            <div className="actions" data-enter style={{ "--d": "0.34s" }}>
-              <a className="btn btn-cream" href="#contact">
-                <span>Send a shipment brief</span>
-                <span className="btn-ico" aria-hidden="true"><Arrow /></span>
-              </a>
-              <a className="btn btn-glass" href="#process">See how we work</a>
-            </div>
           </div>
         </section>
 
@@ -263,21 +256,9 @@ export default function Home() {
 
 
           <section className="wrap services-intro" id="services">
-            <div className="cluster" role="img" aria-label="Illustration of the trade tools we run: sourcing, inspection, freight, customs, duty, storage, compliance and delivery" data-reveal>
-              <figure className="cl-card cl-tall"><img src="/images/cluster-warehouse.webp" alt="" /></figure>
-              <figure className="cl-card cl-port"><img src="/images/cluster-port.webp" alt="" /></figure>
-              <figure className="cl-card cl-ship"><img src="/images/cluster-ship.webp" alt="" /></figure>
-              <div className="cl-ui">
-                <div className="cl-ui-head"><span>Shipment file</span><span className="cl-id">NM / 0142</span></div>
-                <div className="cl-route"><b>Yiwu</b><i aria-hidden="true" /><b>Warsaw</b></div>
-                <div className="cl-docs"><span>Invoice</span><span>Packing list</span><span>Bill of lading</span></div>
-                <div className="cl-status"><i aria-hidden="true" />In transit</div>
-              </div>
-              <span className="cl-chip cl-chip-a">HS codes</span>
-              <span className="cl-chip cl-chip-b">FCL</span>
-              <span className="cl-chip cl-chip-c">Duty &amp; VAT</span>
+            <div className="services-mark" aria-hidden="true" data-reveal>
+              <img src="/icon.png" alt="" />
             </div>
-
             <div className="services-copy" data-reveal style={{ "--d": "0.1s" }}>
               <h2>The whole crossing, <span className="tail">not just a leg.</span></h2>
               <p className="lede">Most problems live between the players: the factory says one thing, the forwarder another, the broker a third. We hold the thread.</p>
